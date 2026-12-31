@@ -125,7 +125,11 @@ endif
 	$(LEANC) -c -o $@ $< $(LEANC_OPTS)
 else
 $(TEMP_OUT)/%.o: $(TEMP_OUT)/%.o.export
+ifeq (${CMAKE_SYSTEM_NAME}, Android)
+	cp -f $< $@
+else
 	ln -f $< $@
+endif
 endif
 
 $(BIN_OUT)/$(BIN_NAME): $(LIB_OUT)/$(STATIC_LIB_NAME).export | $(BIN_OUT)
@@ -156,7 +160,11 @@ $(LIB_OUT)/$(STATIC_LIB_NAME): $(NAT_OBJS) | $(LIB_OUT)
 # no response file support on macOS, but also no need for them
 	@$(LEAN_AR) rcs $@ $^
 $(LIB_OUT)/$(STATIC_LIB_NAME).export: $(LIB_OUT)/$(STATIC_LIB_NAME)
+ifeq (${CMAKE_SYSTEM_NAME}, Android)
+	cp -f $< $@
+else
 	ln -f $< $@
+endif
 endif
 
 clean:

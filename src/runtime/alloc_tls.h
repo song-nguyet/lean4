@@ -37,6 +37,9 @@ typedef struct lean_runtime_tls {
 } lean_runtime_tls;
 #ifdef _MSC_VER
 extern __declspec(thread) lean_runtime_tls lean_g_tls;
+#elif defined(__ANDROID__) && defined(__aarch64__)
+// Bionic requires an executable's TLS segment to be aligned to at least 64 bytes.
+extern __thread __attribute__((aligned(64))) lean_runtime_tls lean_g_tls;
 #else
 extern __thread lean_runtime_tls lean_g_tls;
 #endif
